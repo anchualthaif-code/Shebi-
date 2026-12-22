@@ -1,0 +1,1768 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shebi’s Design | Custom Ladies & Girls Wear • Handmade Hair Accessories</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Assistant (Myntra's signature style) & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Assistant', 'sans-serif'],
+                        serif: ['"Playfair Display"', 'serif'],
+                    },
+                    colors: {
+                        myntra: '#FF3F6C',
+                        myntraDark: '#E6335C',
+                        myntraLight: '#FFF0F3',
+                        ink: '#282C3F',
+                        inkLight: '#535766',
+                        inkMuted: '#94969F',
+                        bgSoft: '#F5F5F6',
+                        borderLight: '#EAEAEC',
+                        wa: '#25D366',
+                        waDark: '#1DA851',
+                        ratingTeal: '#14958F',
+                        discountOrange: '#FF905A',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            background-color: #FFFFFF;
+            color: #282C3F;
+            -webkit-tap-highlight-color: transparent;
+        }
+        /* Hide scrollbars for horizontal carousels */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        /* Subtle product card hover elevation */
+        .product-card:hover .card-img {
+            transform: scale(1.04);
+        }
+        .product-card:hover .quick-hover-bar {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .quick-hover-bar {
+            opacity: 0;
+            transform: translateY(8px);
+            transition: all 0.25s ease;
+        }
+        /* Custom scrollbar for drawers */
+        ::-webkit-scrollbar {
+            width: 5px;
+            height: 5px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F5F5F6;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #D4D5D9;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased min-h-screen flex flex-col">
+
+    <!-- Top Thin Announcement Bar -->
+    <div class="bg-ink text-white text-[11px] sm:text-xs py-1.5 px-3 text-center tracking-wide font-medium">
+        <span>✨ 100% Custom-Made Outfits &amp; Handmade Hair Accessories • Made to Your Measurements &amp; Colours • Direct WhatsApp Ordering ✨</span>
+    </div>
+
+    <!-- Sticky Myntra-Style Header -->
+    <header class="sticky top-0 z-40 bg-white border-b border-borderLight shadow-sm">
+        <div class="max-w-[1400px] mx-auto px-3 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20 gap-3 sm:gap-6">
+
+                <!-- Mobile Menu Button -->
+                <button onclick="toggleMobileFilters(true)" class="lg:hidden p-2 -ml-2 text-ink hover:text-myntra" aria-label="Open Filters">
+                    <i data-lucide="sliders-horizontal" class="w-5 h-5"></i>
+                </button>
+
+                <!-- Brand Logo -->
+                <a href="#" onclick="resetAllFilters(); return false;" class="flex items-center gap-2 shrink-0">
+                    <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-myntra text-white flex items-center justify-center font-serif font-bold text-lg sm:text-xl shadow-sm">
+                        S
+                    </div>
+                    <div class="leading-tight">
+                        <span class="block font-extrabold text-sm sm:text-lg tracking-tight text-ink uppercase">Shebi’s Design</span>
+                        <span class="block text-[9px] sm:text-[10px] font-bold tracking-[0.16em] text-myntra uppercase -mt-0.5">Custom Studio</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden xl:flex items-center gap-6 text-[13px] font-bold tracking-wide text-ink uppercase">
+                    <button onclick="selectCategory('Ladies Wear')" class="nav-link hover:text-myntra border-b-2 border-transparent hover:border-myntra py-6 transition-colors">Ladies Wear</button>
+                    <button onclick="selectCategory('Girls Wear')" class="nav-link hover:text-myntra border-b-2 border-transparent hover:border-myntra py-6 transition-colors">Girls Wear</button>
+                    <button onclick="selectCategory('Scrunchies')" class="nav-link hover:text-myntra border-b-2 border-transparent hover:border-myntra py-6 transition-colors">Scrunchies</button>
+                    <button onclick="selectCategory('Hairbands')" class="nav-link hover:text-myntra border-b-2 border-transparent hover:border-myntra py-6 transition-colors">Hairbands</button>
+                    <button onclick="selectCategory('Bows & Clips')" class="nav-link hover:text-myntra border-b-2 border-transparent hover:border-myntra py-6 transition-colors">Bows &amp; Clips</button>
+                    <button onclick="openCustomInquiryModal()" class="text-myntra flex items-center gap-1 py-6 hover:opacity-80">
+                        Customize <span class="text-[9px] bg-myntraLight text-myntra px-1.5 py-0.5 rounded font-extrabold">NEW</span>
+                    </button>
+                </nav>
+
+                <!-- Search Bar (Desktop) -->
+                <div class="hidden md:flex flex-1 max-w-md lg:max-w-lg relative">
+                    <i data-lucide="search" class="w-4 h-4 text-inkMuted absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                    <input
+                        type="text"
+                        id="searchDesktop"
+                        placeholder="Search for custom kurtis, silk scrunchies, hairbands..."
+                        class="w-full pl-10 pr-4 py-2.5 bg-bgSoft border border-transparent focus:bg-white focus:border-borderLight rounded-md text-sm text-ink placeholder:text-inkMuted focus:outline-none transition-all"
+                    >
+                </div>
+
+                <!-- Right Side Icons (Admin, Wishlist, Bag) -->
+                <div class="flex items-center gap-3 sm:gap-5 shrink-0">
+                    <!-- Admin -->
+                    <button onclick="openAdminAuth()" class="flex flex-col items-center justify-center text-ink hover:text-myntra transition-colors group" title="Admin Panel (PIN: 1234)">
+                        <i data-lucide="user-cog" class="w-5 h-5"></i>
+                        <span class="text-[10px] font-bold uppercase tracking-wide mt-0.5">Admin</span>
+                    </button>
+
+                    <!-- Wishlist -->
+                    <button onclick="toggleWishlistDrawer(true)" class="relative flex flex-col items-center justify-center text-ink hover:text-myntra transition-colors">
+                        <i data-lucide="heart" class="w-5 h-5"></i>
+                        <span class="text-[10px] font-bold uppercase tracking-wide mt-0.5">Wishlist</span>
+                        <span id="wishlistBadge" class="hidden absolute -top-1.5 -right-1 bg-myntra text-white text-[10px] font-bold min-w-[16px] h-4 px-1 rounded-full flex items-center justify-center">0</span>
+                    </button>
+
+                    <!-- Bag -->
+                    <button onclick="toggleCartDrawer(true)" class="relative flex flex-col items-center justify-center text-ink hover:text-myntra transition-colors">
+                        <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+                        <span class="text-[10px] font-bold uppercase tracking-wide mt-0.5">Bag</span>
+                        <span id="cartBadge" class="absolute -top-1.5 -right-1 bg-myntra text-white text-[10px] font-bold min-w-[16px] h-4 px-1 rounded-full flex items-center justify-center">0</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Search Bar (Mobile) -->
+            <div class="md:hidden pb-3">
+                <div class="relative">
+                    <i data-lucide="search" class="w-4 h-4 text-inkMuted absolute left-3 top-1/2 -translate-y-1/2"></i>
+                    <input
+                        type="text"
+                        id="searchMobile"
+                        placeholder="Search custom kurtis, scrunchies, hairbands..."
+                        class="w-full pl-9 pr-4 py-2 bg-bgSoft border border-borderLight rounded-full text-xs sm:text-sm text-ink placeholder:text-inkMuted focus:outline-none focus:border-myntra"
+                    >
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1">
+
+        <!-- Hero Promo Carousel Banner -->
+        <section class="relative bg-gradient-to-r from-[#FFF0F3] via-[#FCE4EC] to-[#F3E5F5] border-b border-borderLight overflow-hidden">
+            <div class="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10">
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+                    <div class="md:col-span-7 space-y-3 sm:space-y-4">
+                        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded bg-myntra text-white text-[10px] sm:text-xs font-extrabold uppercase tracking-widest shadow-sm">
+                            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Made-to-Order Boutique
+                        </div>
+                        <h1 class="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-ink leading-tight tracking-tight">
+                            100% Custom-Made Outfits &amp; <span class="text-myntra">Handmade Hair Accessories</span>
+                        </h1>
+                        <p class="text-xs sm:text-sm lg:text-base text-inkLight max-w-2xl">
+                            Choose your exact <strong>measurements, fabric shade, material &amp; name embroidery</strong>. Every kurti, frock, scrunchie, hairband, and bow is crafted specially for you.
+                        </p>
+                        <div class="flex flex-wrap items-center gap-3 pt-1">
+                            <a href="#catalogSection" class="px-5 sm:px-7 py-2.5 sm:py-3 rounded bg-myntra hover:bg-myntraDark text-white font-bold text-xs sm:text-sm uppercase tracking-wider shadow transition-all flex items-center gap-2">
+                                <span>Explore Collection</span>
+                                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                            </a>
+                            <button onclick="openCustomInquiryModal()" class="px-4 sm:px-6 py-2.5 sm:py-3 rounded bg-white hover:bg-bgSoft text-ink border border-ink/20 font-bold text-xs sm:text-sm uppercase tracking-wider transition-all flex items-center gap-2">
+                                <i data-lucide="message-circle" class="w-4 h-4 text-wa"></i>
+                                <span>Custom Order on WhatsApp</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Mini Featured Visuals -->
+                    <div class="hidden md:grid md:col-span-5 grid-cols-3 gap-3">
+                        <div class="aspect-[3/4] rounded-xl overflow-hidden shadow-md border-2 border-white">
+                            <img src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=500&q=80" onerror="this.src='https://placehold.co/400x530/FFF0F3/FF3F6C?text=Ladies+Wear'" class="w-full h-full object-cover" alt="Custom Ladies Wear">
+                        </div>
+                        <div class="aspect-[3/4] rounded-xl overflow-hidden shadow-md border-2 border-white mt-5">
+                            <img src="https://images.unsplash.com/photo-1518831959646-742c3a14ebf7?auto=format&fit=crop&w=500&q=80" onerror="this.src='https://placehold.co/400x530/FCE4EC/FF3F6C?text=Girls+Wear'" class="w-full h-full object-cover" alt="Custom Girls Wear">
+                        </div>
+                        <div class="aspect-[3/4] rounded-xl overflow-hidden shadow-md border-2 border-white">
+                            <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=500&q=80" onerror="this.src='https://placehold.co/400x530/F3E5F5/FF3F6C?text=Hair+Accessories'" class="w-full h-full object-cover" alt="Handmade Hair Accessories">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Circular Category Story Row (Myntra Mobile/Web Style) -->
+        <section class="border-b border-borderLight bg-white py-4 sm:py-5">
+            <div class="max-w-[1400px] mx-auto px-3 sm:px-6 lg:px-8">
+                <div id="categoryStoryRow" class="flex items-center gap-4 sm:gap-7 overflow-x-auto no-scrollbar pb-1">
+                    <!-- Populated via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Catalog Layout: Sidebar Filters + Product Grid -->
+        <section id="catalogSection" class="max-w-[1400px] mx-auto px-3 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+            <!-- Breadcrumb & Sort Bar -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-borderLight mb-6">
+                <div>
+                    <div class="text-xs text-inkMuted mb-0.5">
+                        <span>Home</span> / <span class="text-ink font-semibold" id="activeCategoryBreadcrumb">All Custom Designs</span>
+                    </div>
+                    <h2 class="text-base sm:text-lg font-extrabold text-ink">
+                        <span id="catalogHeading">All Products</span>
+                        <span class="text-inkMuted font-normal text-sm ml-1" id="productCountLabel">(0 items)</span>
+                    </h2>
+                </div>
+
+                <div class="flex items-center justify-between sm:justify-end gap-3">
+                    <button onclick="toggleMobileFilters(true)" class="lg:hidden flex items-center gap-1.5 px-3 py-2 border border-borderLight rounded text-xs font-bold uppercase text-ink bg-white">
+                        <i data-lucide="filter" class="w-3.5 h-3.5"></i> Filters
+                    </button>
+
+                    <div class="flex items-center gap-2 border border-borderLight rounded px-3 py-1.5 bg-white">
+                        <span class="text-xs text-inkMuted hidden sm:inline">Sort by:</span>
+                        <select id="sortSelect" onchange="applyFilters()" class="text-xs sm:text-sm font-bold text-ink bg-transparent focus:outline-none cursor-pointer">
+                            <option value="recommended">Recommended</option>
+                            <option value="price_asc">Price: Low to High</option>
+                            <option value="price_desc">Price: High to Low</option>
+                            <option value="discount">Better Discount</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex gap-7">
+                <!-- Desktop Filter Sidebar -->
+                <aside class="hidden lg:block w-56 xl:w-64 shrink-0 space-y-6 pr-4 border-r border-borderLight">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-sm font-extrabold uppercase tracking-wider text-ink">Filters</h3>
+                        <button onclick="resetAllFilters()" class="text-[11px] font-bold uppercase text-myntra hover:underline">Clear All</button>
+                    </div>
+
+                    <!-- Categories Filter -->
+                    <div class="space-y-2.5 border-b border-borderLight pb-5">
+                        <h4 class="text-xs font-extrabold uppercase tracking-wider text-ink">Categories</h4>
+                        <div id="sidebarCategoryList" class="space-y-2 text-sm text-inkLight">
+                            <!-- Populated via JS -->
+                        </div>
+                    </div>
+
+                    <!-- Price Range Filter -->
+                    <div class="space-y-2.5 border-b border-borderLight pb-5">
+                        <h4 class="text-xs font-extrabold uppercase tracking-wider text-ink">Price Range</h4>
+                        <div class="space-y-2 text-sm text-inkLight">
+                            <label class="flex items-center gap-2 cursor-pointer">
+                                <input type="radio" name="priceFilter" value="all" checked onchange="setPriceFilter(this.value)" class="accent-myntra"> All Prices
+                            </label>
+                            <label class="flex items-center gap-2 cursor-pointer">
+                                <input type="radio" name="priceFilter" value="0-300" onchange="setPriceFilter(this.value)" class="accent-myntra"> Under ₹300
+                            </label>
+                            <label class="flex items-center gap-2 cursor-pointer">
+                                <input type="radio" name="priceFilter" value="300-1000" onchange="setPriceFilter(this.value)" class="accent-myntra"> ₹300 – ₹1,000
+                            </label>
+                            <label class="flex items-center gap-2 cursor-pointer">
+                                <input type="radio" name="priceFilter" value="1000-2000" onchange="setPriceFilter(this.value)" class="accent-myntra"> ₹1,000 – ₹2,000
+                            </label>
+                            <label class="flex items-center gap-2 cursor-pointer">
+                                <input type="radio" name="priceFilter" value="2000-99999" onchange="setPriceFilter(this.value)" class="accent-myntra"> Above ₹2,000
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Custom Feature Filter -->
+                    <div class="space-y-2.5">
+                        <h4 class="text-xs font-extrabold uppercase tracking-wider text-ink">Customization</h4>
+                        <div class="space-y-2 text-sm text-inkLight">
+                            <label class="flex items-center gap-2 cursor-pointer">
+                                <input type="checkbox" id="filterCustomSize" onchange="applyFilters()" class="accent-myntra rounded"> Custom Measurements
+                            </label>
+                            <label class="flex items-center gap-2 cursor-pointer">
+                                <input type="checkbox" id="filterCustomColor" onchange="applyFilters()" class="accent-myntra rounded"> Custom Colour / Fabric
+                            </label>
+                            <label class="flex items-center gap-2 cursor-pointer">
+                                <input type="checkbox" id="filterHandmade" onchange="applyFilters()" class="accent-myntra rounded"> Handmade Accessories
+                            </label>
+                        </div>
+                    </div>
+                </aside>
+
+                <!-- Product Grid -->
+                <div class="flex-1 min-w-0">
+                    <div id="productGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-5">
+                        <!-- Product cards populated via JS -->
+                    </div>
+
+                    <!-- Empty State -->
+                    <div id="emptyState" class="hidden py-20 text-center bg-bgSoft rounded-xl border border-borderLight">
+                        <i data-lucide="search-x" class="w-12 h-12 text-inkMuted mx-auto mb-3"></i>
+                        <h3 class="text-lg font-bold text-ink">No matching custom items found</h3>
+                        <p class="text-sm text-inkLight mt-1">Try adjusting your search or clearing filters.</p>
+                        <button onclick="resetAllFilters()" class="mt-4 px-6 py-2.5 rounded bg-myntra text-white text-xs font-bold uppercase tracking-wider hover:bg-myntraDark">
+                            Show All Products
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Promise / Guarantee Strip -->
+        <section class="bg-bgSoft border-t border-borderLight py-10 mt-8">
+            <div class="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+                <div class="space-y-2">
+                    <div class="w-11 h-11 rounded-full bg-white text-myntra flex items-center justify-center mx-auto shadow-sm">
+                        <i data-lucide="scissors" class="w-5 h-5"></i>
+                    </div>
+                    <h4 class="font-bold text-xs sm:text-sm uppercase text-ink">Custom Stitched</h4>
+                    <p class="text-[11px] sm:text-xs text-inkLight">Made to your exact measurements &amp; fit.</p>
+                </div>
+                <div class="space-y-2">
+                    <div class="w-11 h-11 rounded-full bg-white text-myntra flex items-center justify-center mx-auto shadow-sm">
+                        <i data-lucide="palette" class="w-5 h-5"></i>
+                    </div>
+                    <h4 class="font-bold text-xs sm:text-sm uppercase text-ink">Any Shade &amp; Fabric</h4>
+                    <p class="text-[11px] sm:text-xs text-inkLight">Match outfits, scrunchies &amp; hairbands.</p>
+                </div>
+                <div class="space-y-2">
+                    <div class="w-11 h-11 rounded-full bg-white text-wa flex items-center justify-center mx-auto shadow-sm">
+                        <i data-lucide="message-circle" class="w-5 h-5"></i>
+                    </div>
+                    <h4 class="font-bold text-xs sm:text-sm uppercase text-ink">WhatsApp Ordering</h4>
+                    <p class="text-[11px] sm:text-xs text-inkLight">Direct chat on +91 81398 12047.</p>
+                </div>
+                <div class="space-y-2">
+                    <div class="w-11 h-11 rounded-full bg-white text-ratingTeal flex items-center justify-center mx-auto shadow-sm">
+                        <i data-lucide="truck" class="w-5 h-5"></i>
+                    </div>
+                    <h4 class="font-bold text-xs sm:text-sm uppercase text-ink">All-India Shipping</h4>
+                    <p class="text-[11px] sm:text-xs text-inkLight">Fast &amp; safe delivery to your doorstep.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-ink text-white/80 py-10">
+        <div class="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
+            <div class="text-center md:text-left">
+                <div class="flex items-center justify-center md:justify-start gap-2 mb-1">
+                    <span class="font-serif text-xl font-bold text-white">Shebi’s Design</span>
+                    <span class="text-[10px] bg-myntra text-white px-2 py-0.5 rounded font-bold uppercase tracking-wider">Custom Studio</span>
+                </div>
+                <p class="text-xs text-white/60">100% Custom-Made Ladies Wear, Girls Wear &amp; Handmade Hair Accessories (Scrunchies, Hairbands, Bows &amp; Clips).</p>
+            </div>
+            <div class="flex flex-wrap items-center justify-center gap-4 text-xs">
+                <button onclick="openCustomInquiryModal()" class="flex items-center gap-1.5 px-4 py-2 rounded bg-wa text-ink font-bold hover:bg-waDark hover:text-white transition-colors">
+                    <i data-lucide="message-circle" class="w-4 h-4"></i> +91 81398 12047
+                </button>
+                <button onclick="openAdminAuth()" class="text-white/70 hover:text-white underline font-semibold">Admin Login</button>
+            </div>
+        </div>
+        <div class="text-center text-[11px] text-white/40 mt-6 pt-5 border-t border-white/10">
+            © <span id="yearSpan"></span> Shebi’s Design. All rights reserved.
+        </div>
+    </footer>
+
+    <!-- ==================== MOBILE FILTER DRAWER ==================== -->
+    <div id="mobileFilterOverlay" class="fixed inset-0 z-50 hidden lg:hidden">
+        <div onclick="toggleMobileFilters(false)" class="absolute inset-0 bg-ink/50 backdrop-blur-sm"></div>
+        <div class="absolute inset-y-0 left-0 w-72 bg-white shadow-2xl flex flex-col">
+            <div class="px-5 py-4 border-b border-borderLight flex items-center justify-between">
+                <h3 class="text-sm font-extrabold uppercase tracking-wider text-ink">Filters</h3>
+                <button onclick="toggleMobileFilters(false)" class="p-1 text-inkLight hover:text-ink"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+            <div class="flex-1 overflow-y-auto p-5 space-y-6">
+                <div class="space-y-2.5">
+                    <h4 class="text-xs font-extrabold uppercase text-ink">Categories</h4>
+                    <div id="mobileCategoryList" class="space-y-2 text-sm text-inkLight"></div>
+                </div>
+                <div class="space-y-2.5 border-t border-borderLight pt-4">
+                    <h4 class="text-xs font-extrabold uppercase text-ink">Price Range</h4>
+                    <div class="space-y-2 text-sm text-inkLight">
+                        <label class="flex items-center gap-2"><input type="radio" name="priceFilterMobile" value="all" checked onchange="setPriceFilter(this.value)" class="accent-myntra"> All Prices</label>
+                        <label class="flex items-center gap-2"><input type="radio" name="priceFilterMobile" value="0-300" onchange="setPriceFilter(this.value)" class="accent-myntra"> Under ₹300</label>
+                        <label class="flex items-center gap-2"><input type="radio" name="priceFilterMobile" value="300-1000" onchange="setPriceFilter(this.value)" class="accent-myntra"> ₹300 – ₹1,000</label>
+                        <label class="flex items-center gap-2"><input type="radio" name="priceFilterMobile" value="1000-2000" onchange="setPriceFilter(this.value)" class="accent-myntra"> ₹1,000 – ₹2,000</label>
+                        <label class="flex items-center gap-2"><input type="radio" name="priceFilterMobile" value="2000-99999" onchange="setPriceFilter(this.value)" class="accent-myntra"> Above ₹2,000</label>
+                    </div>
+                </div>
+            </div>
+            <div class="p-4 border-t border-borderLight flex gap-2">
+                <button onclick="resetAllFilters(); toggleMobileFilters(false);" class="flex-1 py-2.5 border border-borderLight rounded text-xs font-bold uppercase text-ink">Clear</button>
+                <button onclick="toggleMobileFilters(false)" class="flex-1 py-2.5 bg-myntra text-white rounded text-xs font-bold uppercase">Apply</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== 100% CUSTOMIZABLE PRODUCT DETAIL MODAL ==================== -->
+    <div id="productModal" class="fixed inset-0 z-50 hidden flex items-end sm:items-center justify-center p-0 sm:p-4">
+        <div onclick="closeProductModal()" class="absolute inset-0 bg-ink/60 backdrop-blur-sm"></div>
+        <div class="relative bg-white w-full sm:max-w-4xl max-h-[94vh] sm:max-h-[90vh] rounded-t-2xl sm:rounded-xl shadow-2xl overflow-hidden flex flex-col">
+
+            <!-- Close Button -->
+            <button onclick="closeProductModal()" class="absolute top-3 right-3 z-20 w-9 h-9 rounded-full bg-white/95 shadow-md flex items-center justify-center text-ink hover:text-myntra transition-colors">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+
+            <div class="flex-1 overflow-y-auto grid grid-cols-1 md:grid-cols-12">
+                <!-- Left Image Column -->
+                <div class="md:col-span-5 bg-bgSoft relative">
+                    <div class="aspect-[4/5] sm:aspect-auto sm:h-full w-full overflow-hidden">
+                        <img id="modalImg" src="" alt="" class="w-full h-full object-cover">
+                    </div>
+                    <span class="absolute top-3 left-3 bg-myntra text-white text-[10px] font-extrabold uppercase px-2.5 py-1 rounded shadow">
+                        100% Customizable
+                    </span>
+                </div>
+
+                <!-- Right Details & Customization Form -->
+                <div class="md:col-span-7 p-4 sm:p-6 space-y-5">
+                    <!-- Title & Price -->
+                    <div class="border-b border-borderLight pb-4">
+                        <p class="text-xs font-extrabold uppercase tracking-widest text-myntra" id="modalBrand">Shebi’s Design</p>
+                        <h2 id="modalTitle" class="text-xl sm:text-2xl font-bold text-ink mt-0.5 leading-snug"></h2>
+                        <div class="flex items-center gap-2 mt-2">
+                            <span id="modalRatingBadge" class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-ratingTeal text-white text-xs font-bold">
+                                <span id="modalRating">4.8</span> <i data-lucide="star" class="w-3 h-3 fill-white"></i>
+                            </span>
+                            <span class="text-xs text-inkMuted" id="modalReviews">| 120 Ratings</span>
+                            <span class="text-[11px] text-ratingTeal font-bold ml-auto uppercase" id="modalCategory"></span>
+                        </div>
+                        <div class="flex items-baseline gap-2.5 mt-3">
+                            <span id="modalPrice" class="text-2xl font-extrabold text-ink"></span>
+                            <span id="modalMrp" class="text-sm text-inkMuted line-through"></span>
+                            <span id="modalDiscount" class="text-sm font-bold text-discountOrange"></span>
+                        </div>
+                        <p class="text-[11px] text-ratingTeal font-semibold mt-0.5">inclusive of all customization</p>
+                        <p id="modalDesc" class="text-xs sm:text-sm text-inkLight mt-2.5 leading-relaxed"></p>
+                    </div>
+
+                    <!-- Step 1: Size / Fit Selector -->
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between">
+                            <label class="text-xs font-extrabold uppercase tracking-wider text-ink">1. Select Size / Fit</label>
+                            <span class="text-[11px] text-myntra font-semibold" id="selectedSizeLabel"></span>
+                        </div>
+                        <div id="modalSizeButtons" class="flex flex-wrap gap-2">
+                            <!-- Populated via JS -->
+                        </div>
+                    </div>
+
+                    <!-- Custom Measurements Box (shown when "Custom Measurements" is selected) -->
+                    <div id="customMeasurementsBox" class="hidden bg-myntraLight/60 border border-myntra/25 rounded-lg p-3.5 space-y-2.5">
+                        <p class="text-xs font-bold text-myntra flex items-center gap-1.5">
+                            <i data-lucide="ruler" class="w-4 h-4"></i> Enter Your Custom Measurements (in inches)
+                        </p>
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                            <div>
+                                <label class="block text-[10px] font-bold text-inkLight uppercase mb-1">Chest/Bust</label>
+                                <input type="text" id="measChest" placeholder='e.g. 36"' class="w-full px-2.5 py-1.5 bg-white border border-borderLight rounded text-xs focus:outline-none focus:border-myntra">
+                            </div>
+                            <div>
+                                <label class="block text-[10px] font-bold text-inkLight uppercase mb-1">Waist</label>
+                                <input type="text" id="measWaist" placeholder='e.g. 30"' class="w-full px-2.5 py-1.5 bg-white border border-borderLight rounded text-xs focus:outline-none focus:border-myntra">
+                            </div>
+                            <div>
+                                <label class="block text-[10px] font-bold text-inkLight uppercase mb-1">Length</label>
+                                <input type="text" id="measLength" placeholder='e.g. 46"' class="w-full px-2.5 py-1.5 bg-white border border-borderLight rounded text-xs focus:outline-none focus:border-myntra">
+                            </div>
+                            <div>
+                                <label class="block text-[10px] font-bold text-inkLight uppercase mb-1">Sleeve</label>
+                                <input type="text" id="measSleeve" placeholder='e.g. 16"' class="w-full px-2.5 py-1.5 bg-white border border-borderLight rounded text-xs focus:outline-none focus:border-myntra">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Material / Style Selector (for Accessories or Fabric choices) -->
+                    <div id="modalMaterialSection" class="space-y-2">
+                        <label class="text-xs font-extrabold uppercase tracking-wider text-ink">2. Select Material / Pack Style</label>
+                        <div id="modalMaterialButtons" class="flex flex-wrap gap-2">
+                            <!-- Populated via JS -->
+                        </div>
+                    </div>
+
+                    <!-- Step 3: Custom Colour / Fabric Shade -->
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between">
+                            <label class="text-xs font-extrabold uppercase tracking-wider text-ink">3. Custom Colour / Fabric Shade</label>
+                            <span id="selectedColorLabel" class="text-[11px] font-bold text-inkLight">Rose Pink</span>
+                        </div>
+                        <div id="modalColorSwatches" class="flex flex-wrap items-center gap-2.5">
+                            <!-- Populated via JS -->
+                        </div>
+                        <input
+                            type="text"
+                            id="customColorInput"
+                            placeholder="Or type your own shade (e.g., Pastel Lavender, Mustard Gold...)"
+                            class="w-full mt-1.5 px-3 py-2 bg-bgSoft border border-borderLight rounded text-xs text-ink focus:bg-white focus:outline-none focus:border-myntra"
+                            oninput="onCustomColorType(this.value)"
+                        >
+                    </div>
+
+                    <!-- Step 4: Customization Note & Quantity -->
+                    <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
+                        <div class="sm:col-span-9 space-y-1.5">
+                            <label class="text-xs font-extrabold uppercase tracking-wider text-ink">4. Customization Note (Optional)</label>
+                            <textarea
+                                id="modalCustomNote"
+                                rows="2"
+                                placeholder='e.g., "Add name embroidery: Diya", "Matching mom-daughter set", "Extra long bow tail"...'
+                                class="w-full px-3 py-2 bg-bgSoft border border-borderLight rounded text-xs text-ink focus:bg-white focus:outline-none focus:border-myntra resize-none"
+                            ></textarea>
+                        </div>
+                        <div class="sm:col-span-3 space-y-1.5">
+                            <label class="text-xs font-extrabold uppercase tracking-wider text-ink">Quantity</label>
+                            <div class="flex items-center justify-between border border-borderLight rounded bg-white h-[38px] px-2">
+                                <button onclick="changeModalQty(-1)" class="p-1 text-ink hover:text-myntra"><i data-lucide="minus" class="w-3.5 h-3.5"></i></button>
+                                <span id="modalQty" class="font-bold text-sm text-ink">1</span>
+                                <button onclick="changeModalQty(1)" class="p-1 text-ink hover:text-myntra"><i data-lucide="plus" class="w-3.5 h-3.5"></i></button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 sticky bottom-0 bg-white pb-1">
+                        <button onclick="addCurrentModalToBag()" class="w-full py-3.5 rounded bg-myntra hover:bg-myntraDark text-white font-extrabold text-xs sm:text-sm uppercase tracking-wider flex items-center justify-center gap-2 shadow transition-colors">
+                            <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+                            <span>Add to Bag</span>
+                        </button>
+                        <button onclick="orderCurrentModalOnWhatsApp()" class="w-full py-3.5 rounded bg-wa hover:bg-waDark text-white font-extrabold text-xs sm:text-sm uppercase tracking-wider flex items-center justify-center gap-2 shadow transition-colors">
+                            <i data-lucide="message-circle" class="w-4 h-4"></i>
+                            <span>Order on WhatsApp</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== SLIDE-OVER SHOPPING BAG DRAWER ==================== -->
+    <div id="cartOverlay" class="fixed inset-0 z-50 hidden">
+        <div onclick="toggleCartDrawer(false)" class="absolute inset-0 bg-ink/50 backdrop-blur-sm"></div>
+        <div class="absolute inset-y-0 right-0 w-full max-w-md bg-white shadow-2xl flex flex-col">
+            <div class="px-5 py-4 border-b border-borderLight flex items-center justify-between bg-bgSoft">
+                <div class="flex items-center gap-2">
+                    <i data-lucide="shopping-bag" class="w-5 h-5 text-myntra"></i>
+                    <h3 class="font-extrabold text-base uppercase tracking-wide text-ink">Shopping Bag</h3>
+                </div>
+                <button onclick="toggleCartDrawer(false)" class="p-1.5 rounded-full hover:bg-borderLight text-inkLight">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-4 sm:p-5 space-y-4">
+                <!-- Populated via JS -->
+            </div>
+
+            <div id="cartFooter" class="border-t border-borderLight bg-bgSoft p-4 sm:p-5 space-y-3">
+                <div class="space-y-2">
+                    <p class="text-[11px] font-extrabold uppercase tracking-wider text-inkLight">Customer Details (Optional)</p>
+                    <input type="text" id="custName" placeholder="Your Full Name" class="w-full px-3 py-2 bg-white border border-borderLight rounded text-xs focus:outline-none focus:border-myntra">
+                    <div class="grid grid-cols-2 gap-2">
+                        <input type="tel" id="custPhone" placeholder="Phone Number" class="w-full px-3 py-2 bg-white border border-borderLight rounded text-xs focus:outline-none focus:border-myntra">
+                        <input type="text" id="custPlace" placeholder="City / Pincode" class="w-full px-3 py-2 bg-white border border-borderLight rounded text-xs focus:outline-none focus:border-myntra">
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-lg p-3 border border-borderLight space-y-1.5 text-xs">
+                    <div class="flex justify-between text-inkLight">
+                        <span>Total MRP</span>
+                        <span id="cartTotalMrp">₹0</span>
+                    </div>
+                    <div class="flex justify-between text-ratingTeal font-semibold">
+                        <span>Discount on MRP</span>
+                        <span id="cartTotalSavings">-₹0</span>
+                    </div>
+                    <div class="flex justify-between text-ink font-extrabold text-sm pt-1.5 border-t border-borderLight">
+                        <span>Total Amount</span>
+                        <span id="cartGrandTotal">₹0</span>
+                    </div>
+                </div>
+
+                <button onclick="checkoutBagViaWhatsApp()" class="w-full py-3.5 rounded bg-wa hover:bg-waDark text-white font-extrabold text-xs sm:text-sm uppercase tracking-wider flex items-center justify-center gap-2 shadow transition-colors">
+                    <i data-lucide="message-circle" class="w-5 h-5"></i>
+                    <span>Place Order on WhatsApp</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== SLIDE-OVER WISHLIST DRAWER ==================== -->
+    <div id="wishlistOverlay" class="fixed inset-0 z-50 hidden">
+        <div onclick="toggleWishlistDrawer(false)" class="absolute inset-0 bg-ink/50 backdrop-blur-sm"></div>
+        <div class="absolute inset-y-0 right-0 w-full max-w-sm bg-white shadow-2xl flex flex-col">
+            <div class="px-5 py-4 border-b border-borderLight flex items-center justify-between bg-bgSoft">
+                <div class="flex items-center gap-2">
+                    <i data-lucide="heart" class="w-5 h-5 text-myntra fill-myntra"></i>
+                    <h3 class="font-extrabold text-base uppercase tracking-wide text-ink">My Wishlist</h3>
+                </div>
+                <button onclick="toggleWishlistDrawer(false)" class="p-1.5 rounded-full hover:bg-borderLight text-inkLight">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <div id="wishlistContainer" class="flex-1 overflow-y-auto p-4 space-y-3">
+                <!-- Populated via JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== ADMIN PIN MODAL ==================== -->
+    <div id="adminAuthModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
+        <div onclick="closeAdminAuth()" class="absolute inset-0 bg-ink/60 backdrop-blur-sm"></div>
+        <div class="relative bg-white rounded-xl shadow-2xl max-w-sm w-full p-6 text-center">
+            <div class="w-12 h-12 rounded-full bg-myntraLight text-myntra flex items-center justify-center mx-auto mb-3">
+                <i data-lucide="lock" class="w-6 h-6"></i>
+            </div>
+            <h3 class="text-xl font-extrabold text-ink">Shebi’s Design Admin</h3>
+            <p class="text-xs text-inkLight mt-1">Enter PIN to add items, upload photos &amp; edit prices.</p>
+            <p class="text-[11px] bg-bgSoft text-ink font-semibold rounded py-1 px-2.5 inline-block mt-2">Default PIN: <strong>1234</strong></p>
+            <form onsubmit="verifyAdminPin(event)" class="mt-4 space-y-3">
+                <input type="password" id="adminPinInput" maxlength="8" placeholder="Enter PIN" class="w-full text-center tracking-[0.3em] font-bold text-lg px-4 py-2.5 border border-borderLight rounded focus:outline-none focus:border-myntra">
+                <p id="pinError" class="text-xs text-red-600 hidden">Incorrect PIN. Please enter 1234.</p>
+                <div class="flex gap-2">
+                    <button type="button" onclick="closeAdminAuth()" class="flex-1 py-2.5 rounded border border-borderLight text-xs font-bold uppercase text-inkLight">Cancel</button>
+                    <button type="submit" class="flex-1 py-2.5 rounded bg-myntra text-white text-xs font-bold uppercase hover:bg-myntraDark">Unlock</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== ADMIN PANEL MODAL ==================== -->
+    <div id="adminPanelModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-2 sm:p-4">
+        <div onclick="closeAdminPanel()" class="absolute inset-0 bg-ink/60 backdrop-blur-sm"></div>
+        <div class="relative bg-bgSoft rounded-xl shadow-2xl w-full max-w-5xl max-h-[92vh] flex flex-col overflow-hidden">
+            <!-- Header -->
+            <div class="px-5 py-4 bg-white border-b border-borderLight flex items-center justify-between shrink-0">
+                <div>
+                    <h3 class="text-lg sm:text-xl font-extrabold text-ink flex items-center gap-2">
+                        <i data-lucide="shield-check" class="w-5 h-5 text-myntra"></i>
+                        Admin Store Manager
+                    </h3>
+                    <p class="text-[11px] text-inkLight">Manage products, prices, photos &amp; WhatsApp settings. Saved in localStorage.</p>
+                </div>
+                <button onclick="closeAdminPanel()" class="p-2 rounded-full hover:bg-bgSoft text-inkLight">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Scrollable Body -->
+            <div class="flex-1 overflow-y-auto p-4 sm:p-6 space-y-5">
+                <!-- WhatsApp Setting -->
+                <div class="bg-white p-4 rounded-lg border border-borderLight">
+                    <h4 class="text-xs font-extrabold uppercase tracking-wider text-ink mb-2 flex items-center gap-1.5">
+                        <i data-lucide="message-circle" class="w-4 h-4 text-wa"></i> Store WhatsApp Number
+                    </h4>
+                    <div class="flex flex-col sm:flex-row gap-2">
+                        <input type="text" id="adminWaInput" placeholder="e.g., 918139812047" class="flex-1 px-3.5 py-2 border border-borderLight rounded text-sm focus:outline-none focus:border-wa">
+                        <button onclick="saveAdminWa()" class="px-5 py-2 rounded bg-wa hover:bg-waDark text-white text-xs font-bold uppercase tracking-wider">Save Number</button>
+                    </div>
+                </div>
+
+                <!-- Add / Edit Product Form -->
+                <div class="bg-white p-4 sm:p-5 rounded-lg border border-borderLight">
+                    <div class="flex items-center justify-between mb-4">
+                        <h4 id="adminFormTitle" class="text-sm font-extrabold uppercase tracking-wider text-ink">Add New Product</h4>
+                        <button id="cancelEditBtn" onclick="resetAdminForm()" class="hidden text-xs font-bold text-myntra hover:underline">Cancel Edit</button>
+                    </div>
+
+                    <form id="adminProductForm" onsubmit="saveAdminProduct(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+                        <input type="hidden" id="editProdId">
+
+                        <div>
+                            <label class="block text-[11px] font-bold text-inkLight uppercase mb-1">Product Name *</label>
+                            <input type="text" id="fName" required placeholder="e.g., Velvet Luxe Scrunchie" class="w-full px-3 py-2 border border-borderLight rounded text-sm focus:outline-none focus:border-myntra">
+                        </div>
+
+                        <div>
+                            <label class="block text-[11px] font-bold text-inkLight uppercase mb-1">Category *</label>
+                            <select id="fCategory" class="w-full px-3 py-2 border border-borderLight rounded text-sm bg-white focus:outline-none focus:border-myntra">
+                                <option value="Ladies Wear">Ladies Wear</option>
+                                <option value="Girls Wear">Girls Wear</option>
+                                <option value="Scrunchies">Scrunchies</option>
+                                <option value="Hairbands">Hairbands</option>
+                                <option value="Bows & Clips">Bows &amp; Clips</option>
+                            </select>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-2">
+                            <div>
+                                <label class="block text-[11px] font-bold text-inkLight uppercase mb-1">Price (₹) *</label>
+                                <input type="number" id="fPrice" required min="1" placeholder="299" class="w-full px-3 py-2 border border-borderLight rounded text-sm focus:outline-none focus:border-myntra">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-bold text-inkLight uppercase mb-1">MRP (₹) *</label>
+                                <input type="number" id="fMrp" required min="1" placeholder="450" class="w-full px-3 py-2 border border-borderLight rounded text-sm focus:outline-none focus:border-myntra">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-[11px] font-bold text-inkLight uppercase mb-1">Sizes (comma separated)</label>
+                            <input type="text" id="fSizes" placeholder="Standard, S, M, L, XL, Custom Measurements" class="w-full px-3 py-2 border border-borderLight rounded text-sm focus:outline-none focus:border-myntra">
+                        </div>
+
+                        <div>
+                            <label class="block text-[11px] font-bold text-inkLight uppercase mb-1">Materials (comma separated)</label>
+                            <input type="text" id="fMaterials" placeholder="Silk Satin, Organza, Velvet, Cotton Floral" class="w-full px-3 py-2 border border-borderLight rounded text-sm focus:outline-none focus:border-myntra">
+                        </div>
+
+                        <div>
+                            <label class="block text-[11px] font-bold text-inkLight uppercase mb-1">Rating (1.0 - 5.0)</label>
+                            <input type="number" step="0.1" min="1" max="5" id="fRating" value="4.8" class="w-full px-3 py-2 border border-borderLight rounded text-sm focus:outline-none focus:border-myntra">
+                        </div>
+
+                        <div class="sm:col-span-2 lg:col-span-3">
+                            <label class="block text-[11px] font-bold text-inkLight uppercase mb-1">Description</label>
+                            <input type="text" id="fDesc" placeholder="Short description about fabric, fit & customization..." class="w-full px-3 py-2 border border-borderLight rounded text-sm focus:outline-none focus:border-myntra">
+                        </div>
+
+                        <div class="sm:col-span-2">
+                            <label class="block text-[11px] font-bold text-inkLight uppercase mb-1">Image URL (optional)</label>
+                            <input type="url" id="fImageUrl" oninput="previewAdminUrl(this.value)" placeholder="https://..." class="w-full px-3 py-2 border border-borderLight rounded text-sm focus:outline-none focus:border-myntra">
+                        </div>
+
+                        <div>
+                            <label class="block text-[11px] font-bold text-inkLight uppercase mb-1">Or Upload Photo</label>
+                            <input type="file" accept="image/*" onchange="handleAdminFile(event)" class="w-full text-xs text-inkLight file:mr-2 file:py-1.5 file:px-3 file:rounded file:border-0 file:text-xs file:font-bold file:bg-myntraLight file:text-myntra hover:file:bg-myntra hover:file:text-white cursor-pointer">
+                            <input type="hidden" id="fImageBase64">
+                        </div>
+
+                        <div class="sm:col-span-2 lg:col-span-3 flex items-center justify-between pt-2">
+                            <div id="adminImgPreviewWrap" class="hidden flex items-center gap-2">
+                                <img id="adminImgPreview" src="" class="w-12 h-12 rounded object-cover border border-borderLight">
+                                <span class="text-xs font-semibold text-ratingTeal">Photo ready</span>
+                            </div>
+                            <button type="submit" id="adminSaveBtn" class="ml-auto px-6 py-2.5 rounded bg-myntra hover:bg-myntraDark text-white text-xs font-extrabold uppercase tracking-wider shadow">
+                                Add Product
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Product Table -->
+                <div class="bg-white p-4 sm:p-5 rounded-lg border border-borderLight">
+                    <div class="flex items-center justify-between mb-3">
+                        <h4 class="text-sm font-extrabold uppercase tracking-wider text-ink">All Products (<span id="adminProdCount">0</span>)</h4>
+                        <button onclick="restoreSampleCatalog()" class="text-xs font-bold text-myntra hover:underline">Restore Default 12 Items</button>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-xs sm:text-sm">
+                            <thead>
+                                <tr class="border-b border-borderLight text-[11px] uppercase text-inkMuted">
+                                    <th class="pb-2.5 pr-3">Product</th>
+                                    <th class="pb-2.5 px-3">Category</th>
+                                    <th class="pb-2.5 px-3">Price / MRP</th>
+                                    <th class="pb-2.5 pl-3 text-right">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="adminTableBody" class="divide-y divide-borderLight"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[70] pointer-events-none opacity-0 transition-all duration-300 translate-y-3">
+        <div class="bg-ink text-white px-5 py-2.5 rounded-md shadow-xl flex items-center gap-2 text-xs sm:text-sm font-semibold">
+            <i data-lucide="check-circle" class="w-4 h-4 text-wa"></i>
+            <span id="toastMsg">Added to bag!</span>
+        </div>
+    </div>
+
+    <!-- ==================== APPLICATION JAVASCRIPT ==================== -->
+    <script>
+        const DEFAULT_WHATSAPP = "918139812047";
+        const ADMIN_PIN = "1234";
+
+        const COLOR_SWATCHES = [
+            { name: "Rose Pink", hex: "#E86A8C" },
+            { name: "Myntra Magenta", hex: "#FF3F6C" },
+            { name: "Sage Green", hex: "#8FA998" },
+            { name: "Royal Maroon", hex: "#7B1E3A" },
+            { name: "Ivory Gold", hex: "#F0E6D2" },
+            { name: "Pastel Lavender", hex: "#C8B6E2" },
+            { name: "Sky Blue", hex: "#8ECAE6" },
+            { name: "Classic Black", hex: "#282C3F" },
+            { name: "Mustard Yellow", hex: "#E9C46A" },
+            { name: "Peach Coral", hex: "#F4A261" }
+        ];
+
+        const CATEGORY_STORIES = [
+            { id: "All", label: "All", img: "https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=200&q=80" },
+            { id: "Ladies Wear", label: "Ladies Wear", img: "https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=200&q=80" },
+            { id: "Girls Wear", label: "Girls Wear", img: "https://images.unsplash.com/photo-1518831959646-742c3a14ebf7?auto=format&fit=crop&w=200&q=80" },
+            { id: "Scrunchies", label: "Scrunchies", img: "https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=200&q=80" },
+            { id: "Hairbands", label: "Hairbands", img: "https://images.unsplash.com/photo-1611085583191-a3b181a88401?auto=format&fit=crop&w=200&q=80" },
+            { id: "Bows & Clips", label: "Hair Bows", img: "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=200&q=80" },
+            { id: "Custom Sets", label: "Custom Sets", img: "https://images.unsplash.com/photo-1583391733956-6c78276477e2?auto=format&fit=crop&w=200&q=80" }
+        ];
+
+        const DEFAULT_PRODUCTS = [
+            // Ladies Wear (3)
+            {
+                id: "sp1",
+                name: "Custom Silk Satin Anarkali Set",
+                category: "Ladies Wear",
+                price: 1899,
+                mrp: 2499,
+                rating: 4.9,
+                reviews: 142,
+                description: "Flowy silk-satin custom stitched Anarkali suit with matching dupatta. Choose your colour shade, sleeve style & exact measurements.",
+                sizes: ["XS", "S", "M", "L", "XL", "XXL", "Custom Measurements"],
+                materials: ["Silk Satin", "Soft Georgette", "Tissue Organza"],
+                isCustomSet: false,
+                image: "https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: "sp2",
+                name: "Custom Embroidered Cotton Kurti",
+                category: "Ladies Wear",
+                price: 999,
+                mrp: 1399,
+                rating: 4.7,
+                reviews: 98,
+                description: "Breathable pure cotton kurti finished with delicate boutique embroidery. Ideal for office, festive mornings, and daily elegance.",
+                sizes: ["XS", "S", "M", "L", "XL", "XXL", "Custom Measurements"],
+                materials: ["Pure Cotton", "Cotton Floral", "Mulmul Cotton"],
+                isCustomSet: false,
+                image: "https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: "sp3",
+                name: "Mom & Daughter Custom Matching Frock Set",
+                category: "Ladies Wear",
+                price: 2299,
+                mrp: 2999,
+                rating: 4.9,
+                reviews: 76,
+                description: "Twin in style! Custom-made combo outfit for mom & daughter in your preferred shade and fabric, complete with a matching complimentary scrunchie.",
+                sizes: ["Standard", "S", "M", "L", "XL", "Custom Measurements"],
+                materials: ["Silk Satin", "Organza", "Cotton Floral"],
+                isCustomSet: true,
+                image: "https://images.unsplash.com/photo-1583391733956-6c78276477e2?auto=format&fit=crop&w=600&q=80"
+            },
+            // Girls Wear (2)
+            {
+                id: "sp4",
+                name: "Custom Net Party Frock for Girls",
+                category: "Girls Wear",
+                price: 1299,
+                mrp: 1799,
+                rating: 4.8,
+                reviews: 112,
+                description: "Soft layered tulle birthday frock with cotton lining and bow waist belt. Tailored to your little princess’s age and measurements.",
+                sizes: ["1-2Y", "3-4Y", "5-6Y", "7-8Y", "Custom Measurements"],
+                materials: ["Soft Net + Satin", "Organza", "Silk Satin"],
+                isCustomSet: false,
+                image: "https://images.unsplash.com/photo-1518831959646-742c3a14ebf7?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: "sp5",
+                name: "Handcrafted Floral Pattu Pavadai",
+                category: "Girls Wear",
+                price: 1499,
+                mrp: 1999,
+                rating: 4.9,
+                reviews: 84,
+                description: "Traditional South Indian festive pattu pavadai with breathable lining and golden border. Custom colours available.",
+                sizes: ["1-2Y", "3-4Y", "5-6Y", "7-8Y", "Custom Measurements"],
+                materials: ["Silk Satin", "Tissue Brocade", "Cotton Floral"],
+                isCustomSet: false,
+                image: "https://images.unsplash.com/photo-1622290291468-a28f7a7dc6a8?auto=format&fit=crop&w=600&q=80"
+            },
+            // Scrunchies (3)
+            {
+                id: "sp6",
+                name: "Handmade Mulberry Silk Scrunchie Set (Pack of 3)",
+                category: "Scrunchies",
+                price: 299,
+                mrp: 450,
+                rating: 4.9,
+                reviews: 230,
+                description: "Anti-frizz, gentle-hold handmade silk scrunchies. Pick any 3 custom colours in the notes box to match your wardrobe!",
+                sizes: ["Standard", "Jumbo", "Mini"],
+                materials: ["Silk Satin", "Organza", "Velvet", "Cotton Floral"],
+                isCustomSet: true,
+                image: "https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: "sp7",
+                name: "Oversized Organza Bow Scrunchie",
+                category: "Scrunchies",
+                price: 149,
+                mrp: 220,
+                rating: 4.7,
+                reviews: 164,
+                description: "Dreamy sheer organza scrunchie with long detachable bow tails. Perfect for ponytails and festive buns.",
+                sizes: ["Standard", "Extra Long Tail"],
+                materials: ["Organza", "Silk Satin", "Cotton Floral"],
+                isCustomSet: false,
+                image: "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: "sp8",
+                name: "Velvet Luxe Jumbo Scrunchie",
+                category: "Scrunchies",
+                price: 129,
+                mrp: 199,
+                rating: 4.8,
+                reviews: 118,
+                description: "Plush, ultra-soft handmade velvet scrunchie with strong elastic for thick or thin hair.",
+                sizes: ["Standard", "Jumbo"],
+                materials: ["Velvet", "Silk Satin", "Organza"],
+                isCustomSet: false,
+                image: "https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=600&q=80"
+            },
+            // Hairbands (2)
+            {
+                id: "sp9",
+                name: "Pearl-Studded Custom Padded Hairband",
+                category: "Hairbands",
+                price: 349,
+                mrp: 499,
+                rating: 4.8,
+                reviews: 89,
+                description: "Comfortable cushioned hairband hand-embellished with faux pearls. Custom colour wrapping to match any saree or gown.",
+                sizes: ["Standard", "Kids Fit"],
+                materials: ["Silk Satin", "Velvet", "Organza"],
+                isCustomSet: false,
+                image: "https://images.unsplash.com/photo-1611085583191-a3b181a88401?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: "sp10",
+                name: "Satin Knotted Boutique Hairband",
+                category: "Hairbands",
+                price: 249,
+                mrp: 350,
+                rating: 4.7,
+                reviews: 73,
+                description: "Chic top-knot padded hairband handcrafted in buttery satin. Zero pinch behind the ears.",
+                sizes: ["Standard", "Kids Fit"],
+                materials: ["Silk Satin", "Cotton Floral", "Velvet"],
+                isCustomSet: false,
+                image: "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=600&q=80"
+            },
+            // Bows & Clips (2)
+            {
+                id: "sp11",
+                name: "Personalized Name Embroidered Hair Bow",
+                category: "Bows & Clips",
+                price: 199,
+                mrp: 299,
+                rating: 5.0,
+                reviews: 156,
+                description: "Custom hand-embroidered hair bow with your child’s name or initials. Type the name in the customization note box!",
+                sizes: ["Medium Bow", "Large Bow", "Pack of 2"],
+                materials: ["Silk Satin", "Cotton Floral", "Organza"],
+                isCustomSet: true,
+                image: "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: "sp12",
+                name: "Custom Color Matching Alligator Clip Pair",
+                category: "Bows & Clips",
+                price: 179,
+                mrp: 250,
+                rating: 4.8,
+                reviews: 91,
+                description: "Cute fabric-wrapped alligator hair clips (pair of 2) custom-made to perfectly match school uniforms or party frocks.",
+                sizes: ["Pair of 2", "Set of 4"],
+                materials: ["Silk Satin", "Organza", "Velvet", "Cotton Floral"],
+                isCustomSet: false,
+                image: "https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?auto=format&fit=crop&w=600&q=80"
+            }
+        ];
+
+        // --- App State ---
+        let products = JSON.parse(localStorage.getItem("shebis_myntra_products")) || DEFAULT_PRODUCTS;
+        let storeWhatsApp = localStorage.getItem("shebis_myntra_wa") || DEFAULT_WHATSAPP;
+        let cart = JSON.parse(localStorage.getItem("shebis_myntra_cart")) || [];
+        let wishlist = JSON.parse(localStorage.getItem("shebis_myntra_wishlist")) || [];
+
+        let activeCategory = "All";
+        let activePriceRange = "all";
+        let searchQuery = "";
+
+        // Active modal state
+        let currentModalProduct = null;
+        let modalSelectedSize = "";
+        let modalSelectedMaterial = "";
+        let modalSelectedColor = "Rose Pink";
+        let modalQty = 1;
+
+        function calcDiscount(price, mrp) {
+            if (!mrp || mrp <= price) return 0;
+            return Math.round(((mrp - price) / mrp) * 100);
+        }
+
+        function saveState() {
+            try {
+                localStorage.setItem("shebis_myntra_products", JSON.stringify(products));
+                localStorage.setItem("shebis_myntra_cart", JSON.stringify(cart));
+                localStorage.setItem("shebis_myntra_wishlist", JSON.stringify(wishlist));
+            } catch (e) {
+                showToast("Storage full! Try using an image URL instead.");
+            }
+        }
+
+        let toastTimer;
+        function showToast(msg) {
+            const el = document.getElementById("toast");
+            document.getElementById("toastMsg").textContent = msg;
+            el.classList.remove("opacity-0", "translate-y-3");
+            el.classList.add("opacity-100", "translate-y-0");
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                el.classList.remove("opacity-100", "translate-y-0");
+                el.classList.add("opacity-0", "translate-y-3");
+            }, 2500);
+        }
+
+        // --- Category Stories & Sidebar Lists ---
+        function renderCategoryUI() {
+            // Circular Stories
+            const storyRow = document.getElementById("categoryStoryRow");
+            storyRow.innerHTML = CATEGORY_STORIES.map(c => {
+                const isActive = activeCategory === c.id;
+                return `
+                    <button onclick="selectCategory('${c.id}')" class="flex flex-col items-center gap-1.5 shrink-0 group">
+                        <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-full p-0.5 transition-all ${isActive ? 'ring-2 ring-myntra ring-offset-2' : 'ring-1 ring-borderLight group-hover:ring-myntra'}">
+                            <img src="${c.img}" onerror="this.src='https://placehold.co/100x100/FFF0F3/FF3F6C?text=${encodeURIComponent(c.label[0])}'" alt="${c.label}" class="w-full h-full object-cover rounded-full">
+                        </div>
+                        <span class="text-[11px] font-bold whitespace-nowrap ${isActive ? 'text-myntra' : 'text-inkLight group-hover:text-ink'}">${c.label}</span>
+                    </button>
+                `;
+            }).join("");
+
+            // Sidebar Categories
+            const cats = ["All", "Ladies Wear", "Girls Wear", "Scrunchies", "Hairbands", "Bows & Clips", "Custom Sets"];
+            const markup = cats.map(c => {
+                const isActive = activeCategory === c;
+                return `
+                    <button onclick="selectCategory('${c}'); toggleMobileFilters(false);" class="flex items-center justify-between w-full text-left py-0.5 hover:text-myntra transition-colors ${isActive ? 'font-extrabold text-myntra' : ''}">
+                        <span>${c}</span>
+                        <span class="text-xs text-inkMuted">${c === 'All' ? products.length : (c === 'Custom Sets' ? products.filter(p => p.isCustomSet).length : products.filter(p => p.category === c).length)}</span>
+                    </button>
+                `;
+            }).join("");
+            document.getElementById("sidebarCategoryList").innerHTML = markup;
+            document.getElementById("mobileCategoryList").innerHTML = markup;
+        }
+
+        function selectCategory(cat) {
+            activeCategory = cat;
+            document.getElementById("activeCategoryBreadcrumb").textContent = cat === "All" ? "All Custom Designs" : cat;
+            document.getElementById("catalogHeading").textContent = cat === "All" ? "All Custom Products" : cat;
+            renderCategoryUI();
+            applyFilters();
+            document.getElementById("catalogSection").scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+
+        function setPriceFilter(val) {
+            activePriceRange = val;
+            applyFilters();
+        }
+
+        function resetAllFilters() {
+            activeCategory = "All";
+            activePriceRange = "all";
+            searchQuery = "";
+            document.getElementById("searchDesktop").value = "";
+            document.getElementById("searchMobile").value = "";
+            document.getElementById("sortSelect").value = "recommended";
+            document.getElementById("filterCustomSize").checked = false;
+            document.getElementById("filterCustomColor").checked = false;
+            document.getElementById("filterHandmade").checked = false;
+            document.querySelectorAll('input[name="priceFilter"], input[name="priceFilterMobile"]').forEach(r => {
+                r.checked = r.value === "all";
+            });
+            document.getElementById("activeCategoryBreadcrumb").textContent = "All Custom Designs";
+            document.getElementById("catalogHeading").textContent = "All Custom Products";
+            renderCategoryUI();
+            applyFilters();
+        }
+
+        function toggleMobileFilters(open) {
+            const el = document.getElementById("mobileFilterOverlay");
+            el.classList.toggle("hidden", !open);
+        }
+
+        // --- Filter, Sort & Render Grid ---
+        function applyFilters() {
+            const sortVal = document.getElementById("sortSelect").value;
+            const needCustomSize = document.getElementById("filterCustomSize").checked;
+            const needCustomColor = document.getElementById("filterCustomColor").checked;
+            const needHandmade = document.getElementById("filterHandmade").checked;
+            const q = searchQuery.toLowerCase().trim();
+
+            let list = products.filter(p => {
+                if (activeCategory === "Custom Sets" && !p.isCustomSet) return false;
+                if (activeCategory !== "All" && activeCategory !== "Custom Sets" && p.category !== activeCategory) return false;
+
+                if (activePriceRange !== "all") {
+                    const [min, max] = activePriceRange.split("-").map(Number);
+                    if (p.price < min || p.price > max) return false;
+                }
+
+                if (needCustomSize && !(p.sizes || []).some(s => s.toLowerCase().includes("custom"))) return false;
+                if (needCustomColor && !p.description) return false;
+                if (needHandmade && !["Scrunchies", "Hairbands", "Bows & Clips"].includes(p.category)) return false;
+
+                if (q) {
+                    const hay = `${p.name} ${p.category} ${p.description || ""}`.toLowerCase();
+                    if (!hay.includes(q)) return false;
+                }
+                return true;
+            });
+
+            if (sortVal === "price_asc") list.sort((a, b) => a.price - b.price);
+            else if (sortVal === "price_desc") list.sort((a, b) => b.price - a.price);
+            else if (sortVal === "discount") list.sort((a, b) => calcDiscount(b.price, b.mrp) - calcDiscount(a.price, a.mrp));
+
+            document.getElementById("productCountLabel").textContent = `(${list.length} items)`;
+            renderProducts(list);
+        }
+
+        function renderProducts(list) {
+            const grid = document.getElementById("productGrid");
+            const empty = document.getElementById("emptyState");
+
+            if (list.length === 0) {
+                grid.innerHTML = "";
+                empty.classList.remove("hidden");
+                return;
+            }
+            empty.classList.add("hidden");
+
+            grid.innerHTML = list.map(p => {
+                const disc = calcDiscount(p.price, p.mrp);
+                const isWished = wishlist.includes(p.id);
+                const imgSrc = p.image || `https://placehold.co/500x650/FFF0F3/FF3F6C?text=${encodeURIComponent(p.name)}`;
+
+                return `
+                    <article onclick="openProductModal('${p.id}')" class="product-card group bg-white rounded-md overflow-hidden border border-transparent hover:border-borderLight hover:shadow-lg transition-all duration-200 cursor-pointer flex flex-col">
+                        <!-- Image Container -->
+                        <div class="relative aspect-[4/5] bg-bgSoft overflow-hidden">
+                            <img src="${imgSrc}" onerror="this.src='https://placehold.co/500x650/FFF0F3/FF3F6C?text=${encodeURIComponent(p.name)}'" alt="${p.name}" class="card-img w-full h-full object-cover transition-transform duration-500" loading="lazy">
+
+                            <!-- Rating Badge (Bottom Left) -->
+                            <div class="absolute bottom-2 left-2 bg-white/95 backdrop-blur-sm px-1.5 py-0.5 rounded text-[10px] sm:text-[11px] font-bold text-ink flex items-center gap-1 shadow-sm">
+                                <span>${Number(p.rating || 4.8).toFixed(1)}</span>
+                                <i data-lucide="star" class="w-2.5 h-2.5 fill-ratingTeal text-ratingTeal"></i>
+                                <span class="text-inkMuted font-normal">| ${p.reviews || 85}</span>
+                            </div>
+
+                            <!-- Wishlist Button (Top Right) -->
+                            <button onclick="event.stopPropagation(); toggleWishlist('${p.id}')" class="absolute top-2 right-2 w-8 h-8 rounded-full bg-white/90 hover:bg-white shadow-sm flex items-center justify-center transition-colors" aria-label="Toggle Wishlist">
+                                <i data-lucide="heart" class="w-4 h-4 ${isWished ? 'fill-myntra text-myntra' : 'text-inkLight'}"></i>
+                            </button>
+
+                            <!-- Custom Badge (Top Left) -->
+                            <span class="absolute top-2 left-2 bg-ink/80 text-white text-[9px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded">
+                                Custom
+                            </span>
+
+                            <!-- Desktop Hover Quick Customize Bar -->
+                            <div class="quick-hover-bar hidden sm:flex absolute inset-x-0 bottom-0 bg-white/95 backdrop-blur-sm py-2 px-3 items-center justify-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-myntra border-t border-borderLight">
+                                <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i> Customize &amp; Order
+                            </div>
+                        </div>
+
+                        <!-- Card Details -->
+                        <div class="p-2.5 sm:p-3 flex flex-col flex-1">
+                            <p class="text-[11px] sm:text-xs font-extrabold text-ink uppercase tracking-wide truncate">Shebi’s Design</p>
+                            <h3 class="text-xs sm:text-sm text-inkLight truncate mt-0.5">${p.name}</h3>
+                            <div class="flex flex-wrap items-baseline gap-1.5 mt-1.5">
+                                <span class="text-xs sm:text-sm font-extrabold text-ink">₹${Number(p.price).toLocaleString("en-IN")}</span>
+                                ${p.mrp > p.price ? `<span class="text-[10px] sm:text-xs text-inkMuted line-through">₹${Number(p.mrp).toLocaleString("en-IN")}</span>` : ''}
+                                ${disc > 0 ? `<span class="text-[10px] sm:text-xs font-bold text-discountOrange">(${disc}% OFF)</span>` : ''}
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }).join("");
+
+            lucide.createIcons();
+        }
+
+        // --- Customizable Product Detail Modal ---
+        function openProductModal(productId) {
+            const p = products.find(item => item.id === productId);
+            if (!p) return;
+
+            currentModalProduct = p;
+            const sizes = Array.isArray(p.sizes) && p.sizes.length ? p.sizes : ["Standard", "Custom Measurements"];
+            const materials = Array.isArray(p.materials) && p.materials.length ? p.materials : ["Silk Satin", "Organza", "Velvet", "Cotton Floral"];
+
+            modalSelectedSize = sizes[0];
+            modalSelectedMaterial = materials[0];
+            modalSelectedColor = "Rose Pink";
+            modalQty = 1;
+
+            document.getElementById("modalImg").src = p.image || `https://placehold.co/500x650/FFF0F3/FF3F6C?text=${encodeURIComponent(p.name)}`;
+            document.getElementById("modalTitle").textContent = p.name;
+            document.getElementById("modalCategory").textContent = p.category;
+            document.getElementById("modalRating").textContent = Number(p.rating || 4.8).toFixed(1);
+            document.getElementById("modalReviews").textContent = `| ${p.reviews || 90} Ratings`;
+            document.getElementById("modalPrice").textContent = `₹${Number(p.price).toLocaleString("en-IN")}`;
+            document.getElementById("modalMrp").textContent = p.mrp > p.price ? `₹${Number(p.mrp).toLocaleString("en-IN")}` : "";
+            const disc = calcDiscount(p.price, p.mrp);
+            document.getElementById("modalDiscount").textContent = disc > 0 ? `(${disc}% OFF)` : "";
+            document.getElementById("modalDesc").textContent = p.description || "100% custom-made to order at Shebi’s Design.";
+
+            document.getElementById("customColorInput").value = "";
+            document.getElementById("modalCustomNote").value = "";
+            document.getElementById("measChest").value = "";
+            document.getElementById("measWaist").value = "";
+            document.getElementById("measLength").value = "";
+            document.getElementById("measSleeve").value = "";
+            document.getElementById("modalQty").textContent = "1";
+
+            renderModalSizes(sizes);
+            renderModalMaterials(materials);
+            renderModalColorSwatches();
+            updateCustomMeasurementsVisibility();
+
+            document.getElementById("productModal").classList.remove("hidden");
+            document.body.style.overflow = "hidden";
+            lucide.createIcons();
+        }
+
+        function closeProductModal() {
+            document.getElementById("productModal").classList.add("hidden");
+            document.body.style.overflow = "";
+        }
+
+        function renderModalSizes(sizes) {
+            document.getElementById("selectedSizeLabel").textContent = modalSelectedSize;
+            document.getElementById("modalSizeButtons").innerHTML = sizes.map(s => `
+                <button type="button" onclick="pickModalSize('${s.replace(/'/g, "\\'")}')" class="px-3.5 py-2 rounded-full text-xs font-bold border transition-all ${
+                    modalSelectedSize === s
+                    ? 'border-myntra bg-myntraLight text-myntra'
+                    : 'border-borderLight bg-white text-ink hover:border-myntra'
+                }">
+                    ${s}
+                </button>
+            `).join("");
+        }
+
+        function pickModalSize(s) {
+            modalSelectedSize = s;
+            renderModalSizes(currentModalProduct.sizes || ["Standard", "Custom Measurements"]);
+            updateCustomMeasurementsVisibility();
+        }
+
+        function updateCustomMeasurementsVisibility() {
+            const box = document.getElementById("customMeasurementsBox");
+            if (modalSelectedSize.toLowerCase().includes("custom")) {
+                box.classList.remove("hidden");
+            } else {
+                box.classList.add("hidden");
+            }
+        }
+
+        function renderModalMaterials(materials) {
+            document.getElementById("modalMaterialButtons").innerHTML = materials.map(m => `
+                <button type="button" onclick="pickModalMaterial('${m.replace(/'/g, "\\'")}')" class="px-3 py-1.5 rounded text-xs font-bold border transition-all ${
+                    modalSelectedMaterial === m
+                    ? 'border-ink bg-ink text-white'
+                    : 'border-borderLight bg-white text-inkLight hover:border-ink'
+                }">
+                    ${m}
+                </button>
+            `).join("");
+        }
+
+        function pickModalMaterial(m) {
+            modalSelectedMaterial = m;
+            renderModalMaterials(currentModalProduct.materials || ["Silk Satin", "Organza", "Velvet", "Cotton Floral"]);
+        }
+
+        function renderModalColorSwatches() {
+            document.getElementById("selectedColorLabel").textContent = modalSelectedColor;
+            document.getElementById("modalColorSwatches").innerHTML = COLOR_SWATCHES.map(c => {
+                const isActive = modalSelectedColor.toLowerCase() === c.name.toLowerCase();
+                return `
+                    <button type="button" onclick="pickModalColor('${c.name}')" title="${c.name}" class="w-7 h-7 rounded-full border-2 transition-transform ${isActive ? 'scale-110 ring-2 ring-myntra ring-offset-1 border-white' : 'border-borderLight hover:scale-105'}" style="background-color:${c.hex};"></button>
+                `;
+            }).join("");
+        }
+
+        function pickModalColor(name) {
+            modalSelectedColor = name;
+            document.getElementById("customColorInput").value = "";
+            renderModalColorSwatches();
+        }
+
+        function onCustomColorType(val) {
+            if (val.trim()) {
+                modalSelectedColor = val.trim();
+                document.getElementById("selectedColorLabel").textContent = modalSelectedColor;
+            }
+        }
+
+        function changeModalQty(delta) {
+            modalQty = Math.max(1, modalQty + delta);
+            document.getElementById("modalQty").textContent = String(modalQty);
+        }
+
+        function gatherModalCustomization() {
+            const note = document.getElementById("modalCustomNote").value.trim();
+            const measurements = [];
+            if (modalSelectedSize.toLowerCase().includes("custom")) {
+                const chest = document.getElementById("measChest").value.trim();
+                const waist = document.getElementById("measWaist").value.trim();
+                const length = document.getElementById("measLength").value.trim();
+                const sleeve = document.getElementById("measSleeve").value.trim();
+                if (chest) measurements.push(`Chest: ${chest}`);
+                if (waist) measurements.push(`Waist: ${waist}`);
+                if (length) measurements.push(`Length: ${length}`);
+                if (sleeve) measurements.push(`Sleeve: ${sleeve}`);
+            }
+            return {
+                id: currentModalProduct.id,
+                name: currentModalProduct.name,
+                price: Number(currentModalProduct.price),
+                mrp: Number(currentModalProduct.mrp || currentModalProduct.price),
+                image: currentModalProduct.image,
+                size: modalSelectedSize,
+                material: modalSelectedMaterial,
+                color: modalSelectedColor,
+                measurements: measurements.join(", "),
+                note: note,
+                qty: modalQty
+            };
+        }
+
+        function addCurrentModalToBag() {
+            const item = gatherModalCustomization();
+            cart.push(item);
+            saveState();
+            updateCartUI();
+            closeProductModal();
+            showToast(`Added customized "${item.name}" to Bag!`);
+        }
+
+        function orderCurrentModalOnWhatsApp() {
+            const item = gatherModalCustomization();
+            const phone = String(storeWhatsApp).replace(/[^\d]/g, "");
+            let msg = `Hello *Shebi’s Design*! 🛍️\nI would like to place a *Custom Order*:\n\n`;
+            msg += `*Item:* ${item.name}\n`;
+            msg += `*Price:* ₹${item.price.toLocaleString("en-IN")} x ${item.qty} = *₹${(item.price * item.qty).toLocaleString("en-IN")}*\n`;
+            msg += `*Size/Fit:* ${item.size}\n`;
+            msg += `*Material/Style:* ${item.material}\n`;
+            msg += `*Colour/Shade:* ${item.color}\n`;
+            if (item.measurements) msg += `*Custom Measurements:* ${item.measurements}\n`;
+            if (item.note) msg += `*Customization Note:* ${item.note}\n`;
+            msg += `\nPlease confirm availability & delivery time. Thank you!`;
+
+            window.open(`https://wa.me/${phone}?text=${encodeURIComponent(msg)}`, "_blank");
+        }
+
+        function openCustomInquiryModal() {
+            const phone = String(storeWhatsApp).replace(/[^\d]/g, "");
+            const msg = `Hello *Shebi’s Design*! ✨\nI would like to request a custom-made outfit / handmade hair accessory. Could you please help me with fabrics, colours & pricing?`;
+            window.open(`https://wa.me/${phone}?text=${encodeURIComponent(msg)}`, "_blank");
+        }
+
+        // --- Wishlist Logic ---
+        function toggleWishlist(productId) {
+            const idx = wishlist.indexOf(productId);
+            if (idx > -1) {
+                wishlist.splice(idx, 1);
+                showToast("Removed from Wishlist");
+            } else {
+                wishlist.push(productId);
+                showToast("Saved to Wishlist ❤️");
+            }
+            saveState();
+            updateWishlistUI();
+            applyFilters();
+        }
+
+        function updateWishlistUI() {
+            const badge = document.getElementById("wishlistBadge");
+            if (wishlist.length > 0) {
+                badge.textContent = wishlist.length;
+                badge.classList.remove("hidden");
+            } else {
+                badge.classList.add("hidden");
+            }
+
+            const container = document.getElementById("wishlistContainer");
+            const items = products.filter(p => wishlist.includes(p.id));
+            if (items.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-16">
+                        <i data-lucide="heart" class="w-10 h-10 text-inkMuted mx-auto mb-2"></i>
+                        <p class="font-bold text-ink">Your Wishlist is empty</p>
+                        <p class="text-xs text-inkLight mt-1">Tap the heart on any custom design to save it.</p>
+                    </div>
+                `;
+            } else {
+                container.innerHTML = items.map(p => `
+                    <div class="flex gap-3 p-2.5 border border-borderLight rounded-lg bg-white">
+                        <img src="${p.image}" onclick="toggleWishlistDrawer(false); openProductModal('${p.id}')" class="w-16 h-20 object-cover rounded cursor-pointer">
+                        <div class="flex-1 min-w-0 flex flex-col justify-between">
+                            <div>
+                                <p class="text-xs font-bold text-ink truncate">${p.name}</p>
+                                <p class="text-xs font-extrabold text-myntra mt-0.5">₹${Number(p.price).toLocaleString("en-IN")}</p>
+                            </div>
+                            <div class="flex gap-2">
+                                <button onclick="toggleWishlistDrawer(false); openProductModal('${p.id}')" class="flex-1 py-1 bg-myntra text-white text-[10px] font-bold uppercase rounded">Customize</button>
+                                <button onclick="toggleWishlist('${p.id}')" class="px-2 py-1 border border-borderLight text-inkMuted hover:text-red-500 rounded"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                `).join("");
+            }
+            lucide.createIcons();
+        }
+
+        function toggleWishlistDrawer(open) {
+            document.getElementById("wishlistOverlay").classList.toggle("hidden", !open);
+            document.body.style.overflow = open ? "hidden" : "";
+        }
+
+        // --- Cart Drawer Logic ---
+        function updateCartQty(idx, delta) {
+            if (!cart[idx]) return;
+            cart[idx].qty += delta;
+            if (cart[idx].qty <= 0) cart.splice(idx, 1);
+            saveState();
+            updateCartUI();
+        }
+
+        function removeCartItem(idx) {
+            cart.splice(idx, 1);
+            saveState();
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const totalQty = cart.reduce((s, i) => s + i.qty, 0);
+            const totalMrp = cart.reduce((s, i) => s + ((i.mrp || i.price) * i.qty), 0);
+            const grandTotal = cart.reduce((s, i) => s + (i.price * i.qty), 0);
+            const savings = Math.max(0, totalMrp - grandTotal);
+
+            document.getElementById("cartBadge").textContent = totalQty;
+            document.getElementById("cartTotalMrp").textContent = `₹${totalMrp.toLocaleString("en-IN")}`;
+            document.getElementById("cartTotalSavings").textContent = `-₹${savings.toLocaleString("en-IN")}`;
+            document.getElementById("cartGrandTotal").textContent = `₹${grandTotal.toLocaleString("en-IN")}`;
+
+            const container = document.getElementById("cartItemsContainer");
+            const footer = document.getElementById("cartFooter");
+
+            if (cart.length === 0) {
+                footer.classList.add("hidden");
+                container.innerHTML = `
+                    <div class="text-center py-20">
+                        <i data-lucide="shopping-bag" class="w-12 h-12 text-inkMuted mx-auto mb-3"></i>
+                        <p class="font-bold text-ink">Hey, your bag is empty!</p>
+                        <p class="text-xs text-inkLight mt-1">Customize your favorite outfits &amp; hair accessories.</p>
+                        <button onclick="toggleCartDrawer(false)" class="mt-4 px-6 py-2.5 rounded bg-myntra text-white text-xs font-bold uppercase tracking-wider">Start Shopping</button>
+                    </div>
+                `;
+            } else {
+                footer.classList.remove("hidden");
+                container.innerHTML = cart.map((item, idx) => `
+                    <div class="flex gap-3 p-3 bg-white border border-borderLight rounded-lg shadow-sm">
+                        <img src="${item.image}" onerror="this.src='https://placehold.co/80x100/FFF0F3/FF3F6C?text=Item'" class="w-16 h-22 object-cover rounded shrink-0">
+                        <div class="flex-1 min-w-0">
+                            <div class="flex items-start justify-between gap-2">
+                                <h4 class="text-xs font-bold text-ink line-clamp-2">${item.name}</h4>
+                                <button onclick="removeCartItem(${idx})" class="text-inkMuted hover:text-red-500 p-0.5"><i data-lucide="x" class="w-4 h-4"></i></button>
+                            </div>
+                            <div class="text-[11px] text-inkLight mt-1 space-y-0.5">
+                                <p><span class="font-semibold text-ink">Size:</span> ${item.size} • <span class="font-semibold text-ink">Material:</span> ${item.material}</p>
+                                <p><span class="font-semibold text-ink">Colour:</span> ${item.color}</p>
+                                ${item.measurements ? `<p class="text-myntra"><span class="font-semibold">Fit:</span> ${item.measurements}</p>` : ''}
+                                ${item.note ? `<p class="italic text-inkLight">“${item.note}”</p>` : ''}
+                            </div>
+                            <div class="flex items-center justify-between mt-2.5">
+                                <span class="text-sm font-extrabold text-ink">₹${(item.price * item.qty).toLocaleString("en-IN")}</span>
+                                <div class="flex items-center border border-borderLight rounded bg-bgSoft">
+                                    <button onclick="updateCartQty(${idx}, -1)" class="px-2 py-0.5 hover:text-myntra"><i data-lucide="minus" class="w-3 h-3"></i></button>
+                                    <span class="text-xs font-bold px-2">${item.qty}</span>
+                                    <button onclick="updateCartQty(${idx}, 1)" class="px-2 py-0.5 hover:text-myntra"><i data-lucide="plus" class="w-3 h-3"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `).join("");
+            }
+            lucide.createIcons();
+        }
+
+        function toggleCartDrawer(open) {
+            document.getElementById("cartOverlay").classList.toggle("hidden", !open);
+            document.body.style.overflow = open ? "hidden" : "";
+        }
+
+        function checkoutBagViaWhatsApp() {
+            if (cart.length === 0) return;
+            const phone = String(storeWhatsApp).replace(/[^\d]/g, "");
+            const name = document.getElementById("custName").value.trim();
+            const custPhone = document.getElementById("custPhone").value.trim();
+            const place = document.getElementById("custPlace").value.trim();
+            const grandTotal = cart.reduce((s, i) => s + (i.price * i.qty), 0);
+
+            let msg = `Hello *Shebi’s Design*! 🛍️\nI would like to place a *Custom Boutique Order*:\n\n`;
+            cart.forEach((item, i) => {
+                msg += `${i + 1}. *${item.name}* (x${item.qty})\n`;
+                msg += `   Price: ₹${(item.price * item.qty).toLocaleString("en-IN")}\n`;
+                msg += `   Size: ${item.size} | Material: ${item.material} | Colour: ${item.color}\n`;
+                if (item.measurements) msg += `   Measurements: ${item.measurements}\n`;
+                if (item.note) msg += `   Note: ${item.note}\n`;
+                msg += `\n`;
+            });
+            msg += `*Grand Total: ₹${grandTotal.toLocaleString("en-IN")}*\n`;
+            if (name || custPhone || place) {
+                msg += `\n*Delivery Details:*\n`;
+                if (name) msg += `Name: ${name}\n`;
+                if (custPhone) msg += `Phone: ${custPhone}\n`;
+                if (place) msg += `Place/Pincode: ${place}\n`;
+            }
+            msg += `\nPlease confirm my order & payment details. Thank you!`;
+
+            window.open(`https://wa.me/${phone}?text=${encodeURIComponent(msg)}`, "_blank");
+        }
+
+        // --- Admin Panel ---
+        function openAdminAuth() {
+            document.getElementById("adminPinInput").value = "";
+            document.getElementById("pinError").classList.add("hidden");
+            document.getElementById("adminAuthModal").classList.remove("hidden");
+            setTimeout(() => document.getElementById("adminPinInput").focus(), 100);
+        }
+
+        function closeAdminAuth() {
+            document.getElementById("adminAuthModal").classList.add("hidden");
+        }
+
+        function verifyAdminPin(e) {
+            e.preventDefault();
+            if (document.getElementById("adminPinInput").value.trim() === ADMIN_PIN) {
+                closeAdminAuth();
+                openAdminPanel();
+            } else {
+                document.getElementById("pinError").classList.remove("hidden");
+            }
+        }
+
+        function openAdminPanel() {
+            document.getElementById("adminWaInput").value = storeWhatsApp;
+            renderAdminTable();
+            document.getElementById("adminPanelModal").classList.remove("hidden");
+            document.body.style.overflow = "hidden";
+            lucide.createIcons();
+        }
+
+        function closeAdminPanel() {
+            document.getElementById("adminPanelModal").classList.add("hidden");
+            document.body.style.overflow = "";
+            resetAdminForm();
+        }
+
+        function saveAdminWa() {
+            const val = document.getElementById("adminWaInput").value.replace(/[^\d]/g, "");
+            if (val.length < 10) {
+                showToast("Enter a valid WhatsApp number with country code");
+                return;
+            }
+            storeWhatsApp = val;
+            localStorage.setItem("shebis_myntra_wa", storeWhatsApp);
+            showToast("WhatsApp number updated!");
+        }
+
+        function handleAdminFile(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                document.getElementById("fImageBase64").value = e.target.result;
+                document.getElementById("adminImgPreview").src = e.target.result;
+                document.getElementById("adminImgPreviewWrap").classList.remove("hidden");
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function previewAdminUrl(url) {
+            if (url && url.startsWith("http")) {
+                document.getElementById("fImageBase64").value = "";
+                document.getElementById("adminImgPreview").src = url;
+                document.getElementById("adminImgPreviewWrap").classList.remove("hidden");
+            }
+        }
+
+        function saveAdminProduct(e) {
+            e.preventDefault();
+            const editId = document.getElementById("editProdId").value;
+            const name = document.getElementById("fName").value.trim();
+            const category = document.getElementById("fCategory").value;
+            const price = Number(document.getElementById("fPrice").value);
+            const mrp = Number(document.getElementById("fMrp").value);
+            const rating = Number(document.getElementById("fRating").value) || 4.8;
+            const sizes = document.getElementById("fSizes").value.split(",").map(s => s.trim()).filter(Boolean);
+            const materials = document.getElementById("fMaterials").value.split(",").map(m => m.trim()).filter(Boolean);
+            const description = document.getElementById("fDesc").value.trim();
+            const urlImg = document.getElementById("fImageUrl").value.trim();
+            const base64Img = document.getElementById("fImageBase64").value;
+            const finalImg = base64Img || urlImg || `https://placehold.co/500x650/FFF0F3/FF3F6C?text=${encodeURIComponent(name)}`;
+
+            if (editId) {
+                const idx = products.findIndex(p => p.id === editId);
+                if (idx > -1) {
+                    products[idx] = {
+                        ...products[idx],
+                        name, category, price, mrp, rating, description,
+                        sizes: sizes.length ? sizes : ["Standard", "Custom Measurements"],
+                        materials: materials.length ? materials : ["Silk Satin", "Organza", "Velvet", "Cotton Floral"],
+                        image: (base64Img || urlImg) ? finalImg : products[idx].image
+                    };
+                }
+                showToast("Product updated!");
+            } else {
+                products.unshift({
+                    id: "sp_" + Date.now(),
+                    name, category, price, mrp, rating, reviews: 1, description,
+                    sizes: sizes.length ? sizes : ["Standard", "Custom Measurements"],
+                    materials: materials.length ? materials : ["Silk Satin", "Organza", "Velvet", "Cotton Floral"],
+                    isCustomSet: false,
+                    image: finalImg
+                });
+                showToast("New product added!");
+            }
+
+            saveState();
+            resetAdminForm();
+            renderCategoryUI();
+            applyFilters();
+            renderAdminTable();
+        }
+
+        function editAdminProduct(id) {
+            const p = products.find(item => item.id === id);
+            if (!p) return;
+            document.getElementById("editProdId").value = p.id;
+            document.getElementById("fName").value = p.name;
+            document.getElementById("fCategory").value = p.category;
+            document.getElementById("fPrice").value = p.price;
+            document.getElementById("fMrp").value = p.mrp || p.price;
+            document.getElementById("fRating").value = p.rating || 4.8;
+            document.getElementById("fSizes").value = (p.sizes || []).join(", ");
+            document.getElementById("fMaterials").value = (p.materials || []).join(", ");
+            document.getElementById("fDesc").value = p.description || "";
+            document.getElementById("fImageUrl").value = p.image && !p.image.startsWith("data:") ? p.image : "";
+            document.getElementById("fImageBase64").value = p.image && p.image.startsWith("data:") ? p.image : "";
+            if (p.image) {
+                document.getElementById("adminImgPreview").src = p.image;
+                document.getElementById("adminImgPreviewWrap").classList.remove("hidden");
+            }
+            document.getElementById("adminFormTitle").textContent = "Edit Product";
+            document.getElementById("adminSaveBtn").textContent = "Update Product";
+            document.getElementById("cancelEditBtn").classList.remove("hidden");
+            document.getElementById("adminProductForm").scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+
+        function deleteAdminProduct(id) {
+            products = products.filter(p => p.id !== id);
+            saveState();
+            renderCategoryUI();
+            applyFilters();
+            renderAdminTable();
+            showToast("Product deleted");
+        }
+
+        function resetAdminForm() {
+            document.getElementById("adminProductForm").reset();
+            document.getElementById("editProdId").value = "";
+            document.getElementById("fImageBase64").value = "";
+            document.getElementById("adminImgPreviewWrap").classList.add("hidden");
+            document.getElementById("adminFormTitle").textContent = "Add New Product";
+            document.getElementById("adminSaveBtn").textContent = "Add Product";
+            document.getElementById("cancelEditBtn").classList.add("hidden");
+        }
+
+        function restoreSampleCatalog() {
+            products = JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
+            saveState();
+            renderCategoryUI();
+            applyFilters();
+            renderAdminTable();
+            showToast("Restored 12 default items!");
+        }
+
+        function renderAdminTable() {
+            document.getElementById("adminProdCount").textContent = products.length;
+            document.getElementById("adminTableBody").innerHTML = products.map(p => `
+                <tr>
+                    <td class="py-2.5 pr-3">
+                        <div class="flex items-center gap-2.5">
+                            <img src="${p.image}" class="w-9 h-11 object-cover rounded shrink-0 border border-borderLight">
+                            <span class="font-bold text-ink line-clamp-1">${p.name}</span>
+                        </div>
+                    </td>
+                    <td class="py-2.5 px-3 text-inkLight text-xs">${p.category}</td>
+                    <td class="py-2.5 px-3 text-xs">
+                        <span class="font-extrabold text-ink">₹${p.price}</span>
+                        <span class="text-inkMuted line-through ml-1">₹${p.mrp || p.price}</span>
+                    </td>
+                    <td class="py-2.5 pl-3 text-right whitespace-nowrap">
+                        <button onclick="editAdminProduct('${p.id}')" class="px-2.5 py-1 rounded bg-myntraLight text-myntra hover:bg-myntra hover:text-white text-[11px] font-bold mr-1">Edit</button>
+                        <button onclick="deleteAdminProduct('${p.id}')" class="px-2.5 py-1 rounded bg-bgSoft text-inkLight hover:bg-red-600 hover:text-white text-[11px] font-bold">Delete</button>
+                    </td>
+                </tr>
+            `).join("");
+        }
+
+        // --- Init ---
+        function onSearch(e) {
+            searchQuery = e.target.value;
+            document.getElementById("searchDesktop").value = searchQuery;
+            document.getElementById("searchMobile").value = searchQuery;
+            applyFilters();
+        }
+
+        window.addEventListener("DOMContentLoaded", () => {
+            document.getElementById("yearSpan").textContent = new Date().getFullYear();
+            document.getElementById("searchDesktop").addEventListener("input", onSearch);
+            document.getElementById("searchMobile").addEventListener("input", onSearch);
+
+            renderCategoryUI();
+            applyFilters();
+            updateCartUI();
+            updateWishlistUI();
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>
